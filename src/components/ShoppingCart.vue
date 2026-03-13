@@ -1,17 +1,64 @@
 <template>
-    <CartTitle></CartTitle>
+  <div>
+    <!-- In vue you can shorten props to :name if the prop name and value name are the same -->
+    <CartTitle :username></CartTitle>
     <div class="cart-container">
-        <CartList class="cart-list"></CartList>
-        <OrderSummary class="order-summary"></OrderSummary>
+        <CartList class="cart-list" :cart-items="shoppingCartItems"></CartList>
+        <OrderSummary class="order-summary" :cart-items="shoppingCartItems"></OrderSummary>
     </div>
+  </div>
 </template>
 
 <script setup>
 import CartTitle from './CartTitle.vue';
 import CartList from './CartList.vue';
 import OrderSummary from './OrderSummary.vue';
+import { ref } from 'vue';
 
+let username = ref("Harry")
 
+let shoppingCartItems = ref([
+  {
+    id: 1,
+    productName: "Dragon Liver",
+    price: 1500,
+    isInStock: true,
+    quantity: 3,
+    image: "src/assets/img/DragonLiver.png",
+  },
+  {
+    id: 2,
+    productName: "Golden Snitch",
+    price: 600,
+    isInStock: true,
+    quantity: 2,
+    image: "src/assets/img/GoldenSnitch.png",
+  },
+  {
+    id: 3,
+    productName: "Unicorn Tail Hair",
+    price: 1200,
+    isInStock: false,
+    quantity: 1,
+    image: "src/assets/img/UnicornTailHair.png",
+  },
+  {
+    id: 4,
+    productName: "Wand",
+    price: 2000,
+    isInStock: true,
+    quantity: 1,
+    image: "src/assets/img/Wand.jpg",
+  },
+  {
+    id: 5,
+    productName: "Nimbus 2000",
+    price: 5000,
+    isInStock: true,
+    quantity: 1,
+    image: "src/assets/img/Nimbus2000.jpg",
+  },
+]);
 </script>
 
 <style scoped>

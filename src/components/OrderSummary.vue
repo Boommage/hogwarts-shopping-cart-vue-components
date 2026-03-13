@@ -1,24 +1,26 @@
 <template>
   <div>
     <h2>Order summary</h2>
-    <button class="toggle-details-button">Hide Details</button>
-    <div class="">
+    <button class="toggle-details-button" @click="hideDetails = !hideDetails">
+      {{ hideDetails ? "Show Details" : "Hide Details"}}
+    </button>
+    <div :class="{'hide-order-details' : hideDetails}">
         <div class="summary-item">
             <span>Subtotal</span>
-            <span>$13900</span>
+            <span>${{ subTotal }}</span>
         </div>
         <div class="summary-item">
             <span>Shipping estimate</span>
-            <span>$100</span>
+            <span>${{ shippingEstimate }}</span>
         </div>
         <div class="summary-item">
             <span>Tax estimate</span>
-            <span>$1112</span>
+            <span>${{ taxEstimate }}</span>
         </div>
     </div>
     <div class="summary-total">
         <strong>Order total</strong>
-        <strong>$15112</strong>
+        <strong>${{ total }}</strong>
     </div>
     <button class="checkout-button">Checkout</button>
   </div>
@@ -26,7 +28,20 @@
 </template>
 
 <script setup>
+import { computed, ref } from 'vue';
 
+let hideDetails = ref(false)
+//Destructiring Assignment - if we only want one item from a list and don't want to type .name
+const { cartItems } = defineProps(['cartItems'])
+
+//Due to our destructued assignment we don't need props. in script anymore
+let subTotal = computed(() => cartItems.reduce((acc, item) => acc + item.price * item.quantity, 0))
+
+let shippingEstimate = computed(() => (subTotal.value > 10000 ? 100 : 50))
+
+let taxEstimate = computed(() => subTotal.value * 0.08)
+
+let total = computed(() => subTotal.value + shippingEstimate.value + taxEstimate.value)
 </script>
 
 <style scoped>
