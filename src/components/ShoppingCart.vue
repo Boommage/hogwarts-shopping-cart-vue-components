@@ -3,7 +3,7 @@
     <!-- In vue you can shorten props to :name if the prop name and value name are the same -->
     <CartTitle :username></CartTitle>
     <div class="cart-container">
-        <CartList class="cart-list" :cart-items="shoppingCartItems"></CartList>
+        <CartList class="cart-list" :cart-items="shoppingCartItems" @item-remove="removeItem($event)" @quantity-update="updateQuantity"></CartList>
         <OrderSummary class="order-summary" :cart-items="shoppingCartItems"></OrderSummary>
     </div>
   </div>
@@ -13,7 +13,7 @@
 import CartTitle from './CartTitle.vue';
 import CartList from './CartList.vue';
 import OrderSummary from './OrderSummary.vue';
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 
 let username = ref("Harry")
 
@@ -59,6 +59,31 @@ let shoppingCartItems = ref([
     image: "src/assets/img/Nimbus2000.jpg",
   },
 ]);
+
+function removeItem(id) {
+  let index = shoppingCartItems.value.findIndex(item => item.id == id) 
+  shoppingCartItems.value.splice(index,1)
+}
+
+function updateQuantity(val) {
+  const { id, newQuantity } = val
+  shoppingCartItems.value.some(item => {
+    if(item.id == id) {
+      item.quantity = parseInt(newQuantity)
+      return true 
+    }
+  })
+}
+
+watch(
+  shoppingCartItems,
+  () => {
+    localStorage.setItem(
+      'hogwartsShoppingCart',
+      JSON.stringify(shoppingCartItems.value)
+    )
+  }
+)
 </script>
 
 <style scoped>

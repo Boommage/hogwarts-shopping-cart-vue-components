@@ -1,32 +1,37 @@
 <template>
   <div class="cart-list-item">
-      <img :src="item.image" :alt="item.productName" class="product-image">
-      <div class="item-details-with-actions">
-          <div class="item-details">
-              <h2>{{ item.productName }}</h2>
-              <p class="price">${{ item.price }}</p>
-              <p class="in-stock-status" v-if="item.isInStock"> 
-                <i class="fa-solid fa-check"></i> In stock
-              </p>
-              <p class="on-backorder-status" v-else> 
-                <i class="fa-solid fa-check"></i> On backorder
-              </p>
-          </div>
-          <div class="item-actions">
-              <div class="quantity-selector">
-                  <button class="quantity-change-button">−</button>
-                  <input type="text" class="quantity-input" value="3" aria-label="quantity">
-                  <button class="quantity-change-button">+</button>
-              </div>
-              <button class="remove-item">✕</button>
-          </div>
+    <img :src="item.image" :alt="item.productName" class="product-image">
+    <div class="item-details-with-actions">
+      <div class="item-details">
+        <h2>{{ item.productName }}</h2>
+        <p class="price">${{ item.price }}</p>
+        <p class="in-stock-status" v-if="item.isInStock">
+          <i class="fa-solid fa-check"></i> In stock
+        </p>
+        <p class="on-backorder-status" v-else>
+          <i class="fa-solid fa-check"></i> On backorder
+        </p>
       </div>
+      <div class="item-actions">
+        <div class="quantity-selector">
+          <button class="quantity-change-button" @click="updateQuantity(item.id, item.quantity - 1)">−</button>
+          <input type="text" class="quantity-input" :value="item.quantity" aria-label="quantity" @blur="updateQuantity(item.id, $event.target.value)">
+          <button class="quantity-change-button" @click="updateQuantity(item.id, item.quantity + 1)">+</button>
+        </div>
+        <button class="remove-item" @click="$emit('item-remove', item.id)">✕</button>
+      </div>
+    </div>
   </div>
 </template>
 
 <script setup>
 
 defineProps(['item'])
+const emit = defineEmits(['item-remove', 'quantity-update'])
+
+function updateQuantity(id, newQuantity) {
+  emit('quantity-update', { id, newQuantity })
+}
 </script>
 
 <style scoped>
